@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+message: "Please cite the preprint listed under preferred-citation. The Zenodo DOI in references belongs to the earlier paper cited as [5]."
+title: "Two questions of Bradley on the central limit theorem for stationary signs"
+authors:
+  - family-names: Liu
+    given-names: Zhouding
+date-released: "2026-12-23"
+url: "https://github.com/ffxrqyzby954-create/bradley-questions-central-limit-theorem"
+keywords:
+  - central limit theorem
+  - stationary processes
+  - k-wise independence
+  - double tail
+  - finitary coding
+preferred-citation:
+  type: unpublished
+  title: "Two questions of Bradley on the central limit theorem for stationary signs"
+  authors:
+    - family-names: Liu
+      given-names: Zhouding
+  year: 2026
+  notes: "Preprint"
+  url: "https://github.com/ffxrqyzby954-create/bradley-questions-central-limit-theorem"
+references:
+  - type: generic
+    title: "Scaling limits of stationary walks with k-wise independent steps"
+    authors:
+      - family-names: Liu
+        given-names: Zhouding
+    year: 2026
+    doi: "10.5281/zenodo.25565942"
+    url: "https://doi.org/10.5281/zenodo.25565942"
+    notes: "Zenodo preprint, reference [5] in this note."
+  - type: article
+    title: "A strictly stationary, “causal,” 5-tuplewise independent counterexample to the central limit theorem"
+    authors:
+      - family-names: Bradley
+        given-names: Richard C.
+    journal: "ALEA"
+    volume: 7
+    start: 377
+    end: 450
+    year: 2010
+    url: "https://alea.impa.br/articles/v7/07-19.pdf"

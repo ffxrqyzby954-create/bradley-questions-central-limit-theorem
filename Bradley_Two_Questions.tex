@@ -1,0 +1,209 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[a4paper,textwidth=158mm,textheight=239mm,headsep=6mm,footskip=11mm,centering]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={Two questions of Bradley on the central limit theorem for stationary signs},
+ pdfauthor={Zhouding Liu},pdfkeywords={finite independence, central limit theorem, double tail, finitary coding}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\sig}{\sigma}
+\newcommand{\iid}{i.i.d.}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\title[Two questions of Bradley on stationary signs]{Two questions of Bradley on the central limit\\ theorem for stationary signs}
+\author{Zhouding Liu}
+\date{December 23, 2026}
+\subjclass[2020]{Primary 60F05, 60G10. Secondary 37A50}
+\keywords{Finite independence, central limit theorem, double tail, finitary coding}
+\begin{document}
+\begin{abstract}
+For each integer $r\ge3$ we construct stationary fair signs with trivial double tail and with any $2r-1$ signs independent. Each sign is determined by a finite random window of present and past independent inputs. The normalized sums stay strictly below the standard normal in the moment of order $2r$ and strictly above it in the first absolute moment. These two inequalities answer questions of Bradley about the failure of the central limit theorem. The coding radius has tail of order $m^{-1/2}$, which is optimal even for prediction from two-sided windows.
+\end{abstract}
+\maketitle
+
+\section{The two questions}
+
+Write $S_n=\xi_1+\cdots+\xi_n$, $W_n=S_n/\sqrt n$ and $G\sim N(0,1)$.
+Bradley~\cite[p.~379]{B} asked whether his five-wise independent counterexample to the central limit theorem extends to higher orders while retaining both a causal representation and triviality of the double tail. Following Remark~1.5 on p.~383, he asked whether the central limit theorem of Dehling, Denker and Philipp~\cite[Theorem~4]{DDP} still holds if one replaces strong mixing by five-wise independence and these two properties. With $\E S_n^2=n$, the additional moment hypothesis in that question is
+\begin{equation}\label{eq:ratio}
+ \limsup_{n\to\infty}\frac{\norm{S_n}_2}{\sqrt{\pi/2}\,\E|S_n|}\le1.
+\end{equation}
+
+\begin{thm}\label{thm:main}
+For every integer $r\ge3$ there is a strictly stationary sequence of fair signs $(\xi_i)_{i\in\Z}$ with any $2r-1$ distinct coordinates independent, such that
+\begin{equation}\label{eq:gaps}
+ \limsup_{n\to\infty}\E W_n^{2r}<(2r-1)!!,\qquad
+ \liminf_{n\to\infty}\E|W_n|>\sqrt{2/\pi}.
+\end{equation}
+The double tail $\bigcap_{m\ge1}\sig(\xi_i:|i|\ge m)$ is trivial. There are \iid{} inputs $(V_i)_{i\in\Z}$ and a Borel function $f$ with $\xi_i=f(V_i,V_{i-1},\ldots)$. For some integer radius $R\ge0$, both $\{R\le m\}$ and $\{R\le m,\ \xi_0=1\}$ belong to $\sig(V_{-m},\ldots,V_0)$ and $\PP(R>m)\le C_r/\sqrt m$ for $m\ge1$.
+\end{thm}
+
+The second inequality in~\eqref{eq:gaps} gives strict inequality in~\eqref{eq:ratio}. Every sequence of indices tending to infinity has a subsequence along which $W_n$ converges in law. Indeed, $\E W_n^2=1$, and $\E W_n^4=3-2/n$ gives uniform integrability of the squares. Every limit has mean zero and variance one, and by lower semicontinuity its moment of order $2r$ is strictly below the Gaussian value. Thus no subsequence has a Gaussian limit. The convergence-of-types theorem gives the same exclusion for nondegenerate Gaussian limits under arbitrary deterministic centering and scaling.
+
+Given $k\ge5$, take $r=\lfloor k/2\rfloor+1$. The order $2r$ is the first even order above $k$. This distinction matters for Bradley's condition (E). Six-wise independence forces $\E W_n^6=15-30/n+16/n^2$, so a strict sixth-moment deficit cannot persist once $k\ge6$. In contrast, $r=3$ retains the sixth-moment deficit of Bradley's example while satisfying~\eqref{eq:ratio} strictly.
+
+\newpage
+\section{A bounded process with a prescribed moment deficit}
+
+Bradley and Pruss~\cite{BP} obtained stationary counterexamples at every finite order. Nguyen Weakley~\cite{N} imposed mixing in the ergodic sense, and Bassols Cornudella and Castro~\cite{BC} obtained finite-order exponential mixing for smooth dynamical systems. We use random interval partitions and conditional sampling as in~\cite[\S\S15, 17]{L}. The construction below is self-contained. It uses dyadic averages to retain a fixed moment deficit at every length. Combining two such processes with different orders of moment matching yields both inequalities in~\eqref{eq:gaps}.
+
+\begin{lem}\label{lem:field}
+For every integer $d\ge3$ there is a stationary real process $X$ with the joint moments of independent standard normals through total degree $2d-1$, including repeated indices. For every finite integer interval $I$ and $Y_n=n^{-1/2}\sum_{i=1}^n X_i$,
+\begin{equation}\label{eq:latent}
+ \Big|\sum_{i\in I}X_i\Big|\le C_d\sqrt{|I|}\quad\text{a.s.},\qquad
+ \E Y_n^{2d}\le(2d-1)!!-c_d\quad(n\ge4)
+\end{equation}
+for constants $C_d<\infty$, $c_d>0$. The process is a causal function of \iid{} inputs. A window of the last $m+1$ inputs gives an interval $J_m$ containing $X_0$ a.s. with $\E|J_m|\le C_d/\sqrt m$, where $|J_m|$ denotes length. Resampling finitely many elementary independent coordinates of the construction changes only finitely many $X_i$ almost surely.
+\end{lem}
+
+\begin{proof}
+\emph{A scalar variable.}
+Let $Z$ have the spectral measure at $e_0$ of the symmetric $d$-by-$d$ matrix indexed from $0$ whose only nonzero entries are $A_{j-1,j}=A_{j,j-1}=\sqrt j$ for $1\le j<d$. This is a bounded variable. In the normalized Hermite basis for the standard normal, multiplication by $x$ has the infinite extension of this matrix, by the Hermite recurrence. In a matrix power, a path from $0$ back to $0$ visiting $d$ needs at least $2d$ steps. At length $2d$ the unique such path has weight $d!$. Hence
+\begin{equation}\label{eq:quad}
+ \E Z^j=\E G^j\quad(0\le j<2d),\qquad
+ \E Z^{2d}=\E G^{2d}-d!.
+\end{equation}
+
+\emph{Blocks at a single scale.}
+Use independent randomness for each $L=1,2,4,\ldots$. Set $b=\max(1,L/8)$. Each site in $\Z$ receives a proposal independently with probability $1/(4b)$. Keep a proposal as a mark if it is the only one within distance $b$ of its site. Marks are more than $b$ apart. The probability of no mark in an interval of length $u$ is at most $C e^{-cu/b}$. In each disjoint stretch of $3b$ sites it suffices that there be a single proposal, located in the middle third. These trials are independent with success probability bounded below by an absolute constant.
+
+Between consecutive marks $p<q$, split $[p,q)\cap\Z$ from the left into blocks of length $b$, adding the remainder to the last block. Thus each block $B$ has $b\le |B|<2b$. On each block use the orthonormal basis consisting of the normalized constant and the normalized mean-zero contrasts from successive bisection into nearly equal halves, down to singletons. Give its basis vectors independent coefficients of law $Z$. Use separate seeds at the left endpoints, independent of all proposals, and denote the resulting vector on the line by $Z^{(L)}$.
+
+Conditional on the partitions, all the $Z^{(L)}_i$ together have the joint moments of independent standard normals through degree $2d-1$. This follows from~\eqref{eq:quad} by orthogonal invariance of the Gaussian law. On an initial segment of $B$, only contrasts on the branch containing the cut can contribute. A contrast on $h$ sites has $\ell^1$ norm at most $\sqrt h$, and each child has at most $2h/3$ sites. Summing the geometric series and including the constant bounds every subinterval sum by $C_d\sqrt{|B|}$, by differencing two prefix sums. Since an interval of length $L$ meets at most $L/b+2\le10$ blocks, we obtain
+\begin{equation}\label{eq:aver}
+ \sup_i\abs{(M_L Z^{(L)})_i}\le C_d/\sqrt L,\qquad
+ (M_Lz)_i=\frac1L\sum_{h=0}^{L-1}z_{i-h}.
+\end{equation}
+
+\newpage
+\emph{Summing the scales.}
+Let $(Tz)_i=z_{i-1}$. Define
+\[
+ D_L=M_L-M_{2L}=\tfrac12(1-T^L)M_L,\qquad
+ X_i=\sum_{L=1,2,4,\ldots}(D_L Z^{(L)})_i.
+\]
+The series converges absolutely and uniformly by~\eqref{eq:aver}. Translation of the inputs translates the output. On an interval of length $n$, the sum at scale $L$ is bounded by $C_d\min(n,L)/\sqrt L$, since two translates of that interval by distance $L$ cancel on their overlap. Summing on either side of $n$ proves the first bound in~\eqref{eq:latent}.
+
+For every finitely supported real vector $v$, the parallelogram identity gives
+\[
+ \norm{D_L^*v}_2^2=\norm{M_L^*v}_2^2-\norm{M_{2L}^*v}_2^2,\qquad
+ \sum_L\norm{D_L^*v}_2^2=\norm{v}_2^2.
+\]
+Indeed, $M_{2L}=(1+T^L)M_L/2$ and $\norm{M_L^*v}_2\le\norm{v}_1/\sqrt L$. Conditional on the partitions, $\langle v,X\rangle$ is a linear combination $\sum_j a_j Z_j$ of independent copies of $Z$ with $\sum_j a_j^2=\norm{v}_2^2$. Replacing each coefficient variable by a standard normal preserves moments through degree $2d-1$. At degree $2d$ the only discrepancy comes from selecting the same variable in all factors. For $\norm{v}_2=1$ this gives
+\begin{equation}\label{eq:deficit}
+ \E\big[\langle v,X\rangle^{2d}\mid\text{partitions}\big]
+  =(2d-1)!!-d!\sum_j a_j^{2d}.
+\end{equation}
+These identities pass from finitely many scales to the series by the uniform bound above. Polarization gives the joint moment assertion.
+
+Take $n\ge4$, $v=n^{-1/2}\ind_{[1,n]}$ and the dyadic $L$ with $2n\le L<4n$. The entries of $D_L^*v$ equal $\sqrt n/(2L)$ on $[n-L+1,1]\cap\Z$. Indeed, every starting point there puts the entire sum in the positive half of the filter. This interval has at least $L/2$ sites, so contains a complete block $B$ since every block has length less than $L/4$. Its constant vector contributes a coefficient
+\[
+ a_j=\frac{\sqrt{n|B|}}{2L}\ge\frac{1}{2\sqrt{32}}.
+\]
+Indeed $|B|\ge L/8$ and $n>L/4$. Substitution in~\eqref{eq:deficit} proves~\eqref{eq:latent} with $c_d=d!(2\sqrt{32})^{-2d}$.
+
+\emph{Reading the inputs.}
+Store the proposal and block seed for site $x$ at scale $L$ in separate coordinates of $V_{x-4L}$. The vectors $V_i$ are \iid{} and may be encoded by real uniforms. To evaluate the term at site zero we need the blocks meeting $[-2L+1,0]$. A mark at or before $-2L$ starts the scan. From a block start $x\le0$, the next block starts at $x+b$ unless the next mark lies strictly before $x+2b$, in which case it starts at that mark. We need marks only up to $2b$ and proposals only up to $3b$. The storage shift puts all these inputs in the past.
+
+For $m\ge16L$ a mark in $[-\lfloor m/2\rfloor,-2L]$ certifies the term from $V_{-m},\ldots,V_0$, since even the leftmost proposal check uses an index at least $-\lfloor m/2\rfloor-b-4L$. Sum the certified terms and bound each remaining term in absolute value by $C_d/\sqrt L$ using~\eqref{eq:aver}. The no-mark estimate gives an enclosing interval of expected length at most
+\[
+ C_d\left(\sum_{L>m/16} L^{-1/2}
+      +\sum_{L\le m/16} L^{-1/2}e^{-cm/L}\right)\le C'_d m^{-1/2}.
+\]
+At a fixed scale a changed proposal affects mark status only within distance $b$. The nearest unaffected marks on either side then confine all changes of the partition to a finite interval. A changed seed affects at most one block. The filter has finite support, and all other scales stay fixed. This proves the final assertion.
+\end{proof}
+
+
+\newpage
+\section{Two independent processes and one sign}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $s$ be the least even integer greater than $r$ and take independent processes $X$ and $\widetilde X$ from Lemma~\ref{lem:field} at orders $d=r$ and $d=s$. Denote their normalized sums by $Y_n$ and $\widetilde Y_n$. For positive $a,b$ with $aC_r+bC_s<1/2$ and $a^2+b^2<1$, put
+\[
+ H_i=a X_i+b\widetilde X_i,\qquad
+ \xi_i=2\,\ind_{\{U_i\le(1+H_i)/2\}}-1,
+\]
+where the $U_i$ are fresh independent uniforms on $[0,1]$. The inputs now include both arrays and the uniforms. This construction is stationary and causal. For distinct sites $i_1,\ldots,i_j$, $1\le j\le2r-1$, conditional independence and moment matching give
+\[
+ \E\prod_{\ell=1}^j\xi_{i_\ell}=\E\prod_{\ell=1}^j H_{i_\ell}=0.
+\]
+Expanding the indicator of each sign pattern proves the asserted independence and fairness.
+
+\emph{The limiting comparison.}
+From any subsequence extract a further one with $(Y_n,\widetilde Y_n)\Rightarrow(Y,\widetilde Y)$ by~\eqref{eq:latent}. The two limits are independent, bounded, and inherit all the stated moment equalities and deficits. Along this subsequence
+\begin{equation}\label{eq:limit}
+ W_n\ \Rightarrow\ aY+b\widetilde Y+\sqrt{1-a^2-b^2}\,G,
+\end{equation}
+with $G$ independent of the pair. Indeed, given the processes, the centered variables $\xi_i-H_i$ are independent and bounded by two. Their normalized sum has conditional characteristic function at $t$ equal to
+\[
+ \exp\left\{-\frac{t^2}{2n}\sum_{i=1}^n(1-H_i^2)+O_t(n^{-1/2})\right\}
+\]
+by Taylor expansion. The average of the $H_i^2$ tends in $L^2$ to $a^2+b^2$ since fourth-order matching makes distinct squares uncorrelated. Multiply by $\exp(it(aY_n+b\widetilde Y_n))$ and take expectations to obtain~\eqref{eq:limit}. The conditional Hoeffding bound and~\eqref{eq:latent} give uniform integrability of every fixed power of $W_n$. Since $2r<2s$, the moments of $\widetilde Y$ through $2r$ are Gaussian. Along the chosen subsequence,
+\[
+  \lim_n\E W_n^{2r}-\E G^{2r}
+   =a^{2r}(\E Y^{2r}-\E G^{2r})\le -a^{2r}c_r.
+\]
+
+\emph{The absolute moment.}
+First put $a=0$, write $\tau=\sqrt{1-b^2}$ and let $g_\tau(x)=\E|\tau G+x|$. With $\phi$ the standard normal density,
+\[
+ g_\tau''(x)=2\tau^{-1}\phi(x/\tau),\qquad
+ g_\tau^{(2s)}(0)=2\tau^{1-2s}(-1)^{s-1}(2s-3)!!\,\phi(0)<0.
+\]
+For $0<b<1/2$ the derivative of order $2s+2$ is uniformly bounded on $\R$. Taylor expansion through $2s+1$, evenness and moment matching give
+\[
+ \E g_\tau(b\widetilde Y)-\E|G|
+ =\frac{b^{2s}g_\tau^{(2s)}(0)}{(2s)!}
+       \big(\E\widetilde Y^{2s}-\E G^{2s}\big)+O_s(b^{2s+2}),
+\]
+where the comparison term is $\E g_\tau(bG)=\E|G|$ with independent Gaussian noise. By~\eqref{eq:latent} the error is uniform over all possible limits and the leading term is at least
+$2(2s-3)!!\,\phi(0)c_s b^{2s}/(2s)!$.
+Fix $b>0$ small enough that $bC_s<1/2$ and a uniform positive gap remains. Restoring $a>0$ costs at most $aC_r+|\sqrt{1-b^2-a^2}-\tau|\E|G|$. Choose $a$ small enough to preserve half the gap and the two constraints on $a,b$. Every subsequence thus has a further subsequence satisfying the same two quantitative bounds. This proves~\eqref{eq:gaps}.
+
+
+\newpage
+\emph{Finite reading and the double tail.}
+Use the two intervals from Lemma~\ref{lem:field} to enclose $(1+H_0)/2$ in an interval $I_m$ of expected length $O_r(m^{-1/2})$. Set $R=\inf\{m\ge1:U_0\notin I_m\}$. Then $\PP(R>m)\le\PP(U_0\in I_m)\le\E|I_m|$ by independence. Whether we have stopped by $m$ and, if so, the sign are both determined by $V_{-m},\ldots,V_0$.
+
+Enumerate the elementary independent coordinates, separating the scales at each site. By Lemma~\ref{lem:field}, resampling a finite initial segment changes only finitely many signs a.s. Every double-tail indicator is unchanged a.s., since for each $m$ it is a function of the signs with $|i|\ge m$, and all these versions hold simultaneously for both samples. The resampled indicator is independent of the original initial segment. Thus the event is independent of every finite initial segment and hence of itself.
+\end{proof}
+
+\emph{The first question alone.}
+In~\cite[Theorem~15.2]{L} with $p=1/2$, changing a single seed affects finitely many blocks at its level by isolation of marks, and none above. Only intersecting blocks transmit changes through the finitely many lower levels. This finite region is independent of the truncation height, so the same resampling proof applies in the limit. Converting bits to signs gives $|W_n|\le C\sqrt k$ for all $n$, excluding Gaussian limits.
+
+\section{The cost of prediction}
+
+For pairwise independent signs, \cite[Theorem~15.2]{L} assumes a uniform bound on $|W_n|$. For four-wise independent signs it suffices to exclude Gaussian subsequential limits.
+
+\begin{prop}\label{prop:rate}
+Suppose stationary four-wise independent fair signs have no standard normal subsequential limit for $W_n$. In any representation as a shift-equivariant function of \iid{} inputs, let $e_m$ be the least probability of predicting $\xi_0$ incorrectly from $V_{-m},\ldots,V_m$. Then $\liminf_{m\to\infty}\sqrt m\,e_m>0$.
+\end{prop}
+\begin{proof}
+Otherwise pass to $m\to\infty$ with $\sqrt m\,e_m\to0$ and choose integers $q\to\infty$ so slowly that $q\sqrt m\,e_m\to0$. Take $q$ blocks of length $l=qm$ separated by gaps of $2m$ sites, of total span $n=ql+2m(q-1)$. In $W_n$ the gaps cost $O(q^{-1/2})$ in $L^2$ by orthogonality.
+
+Enlarge each block by $m$ sites on either side. These enlarged blocks are disjoint. For each, keep its inputs and fill the complement with a fresh independent copy. The resulting input sequences are independent. Each reconstructed sign and its original share the same optimal local prediction, so their disagreement probability is at most $2e_m$. Thus the normalized sum over the retained blocks changes in $L^1$ by at most $4ql e_m/\sqrt n=o(1)$. The reconstructed block sums are independent with variance $l$ and fourth moment $3l^2-2l$. Lyapunov's theorem and $ql/n\to1$ give $W_n\Rightarrow G$, a contradiction.
+\end{proof}
+
+In Theorem~\ref{thm:main}, guessing if $R>m$ gives one-sided error at most $\PP(R>m)$. Thus even two-sided prediction cannot improve the order $m^{-1/2}$.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BC} B. Bassols Cornudella and M. M. Castro, \emph{Finite-order exponential mixing does not imply the central limit theorem}, \href{https://arxiv.org/abs/2610.17162}{arXiv:2610.17162} (2026).
+\bibitem{B} R. C. Bradley, \href{https://alea.impa.br/articles/v7/07-19.pdf}{\emph{A strictly stationary, \textquotedblleft causal,\textquotedblright{} $5$-tuplewise independent counterexample to the central limit theorem}}, ALEA \textbf{7} (2010), 377--450.
+\bibitem{BP} R. C. Bradley and A. R. Pruss, \href{https://doi.org/10.1016/j.spa.2009.05.009}{\emph{A strictly stationary, $N$-tuplewise independent counterexample to the central limit theorem}}, Stochastic Process. Appl. \textbf{119} (2009), 3300--3318.
+\bibitem{DDP} H. Dehling, M. Denker and W. Philipp, \href{https://doi.org/10.1214/aop/1176992376}{\emph{Central limit theorems for mixing sequences of random variables under minimal conditions}}, Ann. Probab. \textbf{14} (1986), 1359--1370.
+\bibitem{L} Z. Liu, \href{https://doi.org/10.5281/zenodo.25565942}{\emph{Scaling limits of stationary walks with $k$-wise independent steps}}, Zenodo preprint (2026), \href{https://doi.org/10.5281/zenodo.25565942}{doi:10.5281/zenodo.25565942}.
+\bibitem{N} L. M. Nguyen Weakley, \emph{A strictly stationary, $M$-tuplewise independent counterexample to the central limit theorem}, \href{https://arxiv.org/abs/1210.4598}{arXiv:1210.4598} (2012).
+\end{thebibliography}
+\end{document}
